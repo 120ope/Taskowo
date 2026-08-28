@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — TaskOwo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="logo">Task<span>Owo</span></a>
+  <div class="topbar-actions">
+    <button id="logoutBtn" class="btn btn-ghost btn-sm">Log out</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero" style="padding:26px 0 10px;">
+    <span class="eyebrow" id="welcomeName">Welcome</span>
+    <div class="ledger-card">
+      <div class="ledger-row">
+        <span class="ledger-label">Wallet balance</span>
+        <span class="ledger-value teal mono" id="walletBal">₦0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="browse">Earn</div>
+    <div class="tab" data-tab="post">Post</div>
+    <div class="tab" data-tab="submissions">My Work</div>
+    <div class="tab" data-tab="wallet">Wallet</div>
+  </div>
+
+  <!-- BROWSE / ENGAGE TAB -->
+  <div class="tab-panel active" id="panel-browse">
+    <div id="taskFeed"></div>
+  </div>
+
+  <!-- POST TASK TAB -->
+  <div class="tab-panel" id="panel-post">
+    <h2 style="font-size:1.2rem;">Post a task</h2>
+    <p>Your budget moves into escrow immediately and only pays out when you approve submissions.</p>
+    <form id="postForm">
+      <label for="title">Task title</label>
+      <input type="text" id="title" required placeholder="e.g. Like + comment on my Reel">
+
+      <label for="platform">Platform</label>
+      <select id="platform">
+        <option>Instagram</option>
+        <option>TikTok</option>
+        <option>Facebook</option>
+        <option>X (Twitter)</option>
+        <option>YouTube</option>
+        <option>WhatsApp</option>
+      </select>
+
+      <label for="action">Action required</label>
+      <select id="action">
+        <option>Like</option>
+        <option>Comment</option>
+        <option>Follow</option>
+        <option>Share</option>
+        <option>Like + Comment</option>
+        <option>Subscribe</option>
+      </select>
+
+      <label for="link">Link to your post/page</label>
+      <input type="url" id="link" required placeholder="https://...">
+
+      <label for="payPerAction">Pay per action (₦)</label>
+      <input type="number" id="payPerAction" required min="10" placeholder="e.g. 100">
+      <div class="field-help">Engager receives 80% of this. TaskOwo keeps 20% commission.</div>
+
+      <label for="budget">Total budget (₦)</label>
+      <input type="number" id="budget" required min="10" placeholder="e.g. 2000">
+      <div class="field-help" id="budgetHelp">Must be less than or equal to your wallet balance.</div>
+
+      <div id="postMsg"></div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px;">Fund &amp; post task</button>
+    </form>
+
+    <h2 style="font-size:1.1rem; margin-top:30px;">Submissions on your tasks</h2>
+    <div id="posterSubs"></div>
+  </div>
+
+  <!-- MY WORK TAB -->
+  <div class="tab-panel" id="panel-submissions">
+    <h2 style="font-size:1.2rem;">My submissions</h2>
+    <div id="mySubs"></div>
+  </div>
+
+  <!-- WALLET TAB -->
+  <div class="tab-panel" id="panel-wallet">
+    <h2 style="font-size:1.2rem;">Fund wallet</h2>
+    <p>In production this hands off to Paystack/Flutterwave. Here it's simulated instantly.</p>
+    <form id="fundForm">
+      <label for="fundAmount">Amount to pay (₦)</label>
+      <input type="number" id="fundAmount" required min="100" placeholder="e.g. 5000">
+      <div class="field-help">A 3% funding fee applies — you'll be credited the rest.</div>
+      <div id="fundMsg"></div>
+      <button type="submit" class="btn btn-teal btn-block" style="margin-top:14px;">Fund wallet</button>
+    </form>
+
+    <h2 style="font-size:1.2rem; margin-top:30px;">Withdraw earnings</h2>
+    <form id="withdrawForm">
+      <label for="wdAmount">Amount to withdraw (₦)</label>
+      <input type="number" id="wdAmount" required min="1000" placeholder="Minimum ₦1,000">
+      <div class="field-help">A flat ₦100 fee applies. Payouts are processed within 24–48 hours.</div>
+      <div id="wdMsg"></div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Request withdrawal</button>
+    </form>
+
+    <h2 style="font-size:1.1rem; margin-top:30px;">Withdrawal history</h2>
+    <div id="wdHistory"></div>
+  </div>
+</div>
+
+<footer><p>&copy; 2026 TASKOWO</p></footer>
+
+<a href="https://wa.me/2348035775347?text=Hi%20TaskOwo%20support%2C%20I%20need%20help%20with" class="support-fab" target="_blank" rel="noopener" aria-label="Chat with support on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.45.79 3.08 1.21 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.14.82.84-3.06-.2-.31a8.15 8.15 0 0 1-1.25-4.3c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.78c0 4.5-3.66 8.18-8.01 8.18zm4.47-6.13c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.46-.01a.9.9 0 0 0-.65.3c-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/store.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
